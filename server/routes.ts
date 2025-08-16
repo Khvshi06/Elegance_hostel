@@ -107,10 +107,55 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Registrations
-  app.post('/api/registrations', async (req, res) => {
+  // Registrations with file uploads
+  const registrationUpload = multer({
+    storage: multer.diskStorage({
+      destination: 'uploads/registrations',
+      filename: (req, file, cb) => {
+        const ext = path.extname(file.originalname);
+        cb(null, `${Date.now()}-${Math.random().toString(36).substring(7)}${ext}`);
+      }
+    }),
+    limits: { fileSize: 10 * 1024 * 1024 }, // 10MB limit
+    fileFilter: (req, file, cb) => {
+      const allowedTypes = /jpeg|jpg|png|pdf/;
+      const extname = allowedTypes.test(path.extname(file.originalname).toLowerCase());
+      const mimetype = allowedTypes.test(file.mimetype);
+      
+      if (mimetype && extname) {
+        return cb(null, true);
+      } else {
+        cb(new Error('Only images and PDF files are allowed'));
+      }
+    }
+  });
+
+  app.post('/api/registrations', registrationUpload.fields([
+    { name: 'studentPhoto', maxCount: 1 },
+    { name: 'aadharFront', maxCount: 1 },
+    { name: 'aadharBack', maxCount: 1 },
+    { name: 'parentAadhar', maxCount: 1 },
+    { name: 'universityId', maxCount: 1 }
+  ]), async (req, res) => {
     try {
-      const validatedData = validateData(insertRegistrationSchema, req.body);
+      // Ensure uploads directory exists
+      const uploadsDir = path.join(process.cwd(), 'uploads/registrations');
+      if (!fs.existsSync(uploadsDir)) {
+        fs.mkdirSync(uploadsDir, { recursive: true });
+      }
+
+      const files = req.files as { [fieldname: string]: Express.Multer.File[] };
+      
+      const registrationData = {
+        ...req.body,
+        studentPhoto: files.studentPhoto?.[0]?.filename || '',
+        aadharFront: files.aadharFront?.[0]?.filename || '',
+        aadharBack: files.aadharBack?.[0]?.filename || '',
+        parentAadhar: files.parentAadhar?.[0]?.filename || '',
+        universityId: files.universityId?.[0]?.filename || '',
+      };
+
+      const validatedData = validateData(insertRegistrationSchema, registrationData);
       const registration = await storage.createRegistration(validatedData);
       res.json(registration);
     } catch (error: any) {

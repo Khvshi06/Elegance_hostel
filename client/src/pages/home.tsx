@@ -1,5 +1,5 @@
 import Navigation from "@/components/navigation";
-import HeroSection from "@/components/hero-section";
+import HeroCarousel from "@/components/hero-carousel";
 import KeyHighlights from "@/components/key-highlights";
 import VideoShowcase from "@/components/video-showcase";
 import ServicesSection from "@/components/services-section";
@@ -28,7 +28,7 @@ export default function Home() {
       <Navigation onBookingClick={handleOpenBookingModal} />
       
       <main>
-        <HeroSection onBookingClick={handleOpenBookingModal} />
+        <HeroCarousel onBookingClick={handleOpenBookingModal} />
         <KeyHighlights />
         <VideoShowcase />
         <ServicesSection />

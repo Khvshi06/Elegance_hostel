@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { MapPin, Phone, Clock, Send } from "lucide-react";
+import { MapPin, Mail, Clock, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -57,9 +57,9 @@ export default function ContactSection() {
       content: "Near Dehmi Panchayat, Manipal University Jaipur Link road, Dehmikala, Jaipur, Rajasthan 303007"
     },
     {
-      icon: Phone,
-      title: "Phone",
-      content: ["+91 9829033501", "+91 8905969068"]
+      icon: Mail,
+      title: "Email",
+      content: "theelegancehostel@gmail.com"
     },
     {
       icon: Clock,

@@ -28,16 +28,26 @@ export const bookings = pgTable("bookings", {
 
 export const registrations = pgTable("registrations", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  firstname: text("firstname").notNull(),
-  lastname: text("lastname").notNull(),
-  email: text("email").notNull(),
-  phone: text("phone").notNull(),
-  emergencycontact: text("emergencycontact").notNull(),
-  address: text("address").notNull(),
+  studentName: text("student_name").notNull(),
+  mobileNumber: text("mobile_number").notNull(),
+  permanentAddress: text("permanent_address").notNull(),
+  correspondenceAddress: text("correspondence_address"),
+  fatherName: text("father_name").notNull(),
+  fatherMobile: text("father_mobile").notNull(),
+  fatherEmail: text("father_email").notNull(),
+  motherName: text("mother_name").notNull(),
+  motherMobile: text("mother_mobile").notNull(),
+  motherEmail: text("mother_email").notNull(),
+  roomNumber: text("room_number").notNull(),
   university: text("university").notNull(),
   course: text("course").notNull(),
   year: text("year").notNull(),
   studentid: text("studentid"),
+  studentPhoto: text("student_photo"),
+  aadharFront: text("aadhar_front"),
+  aadharBack: text("aadhar_back"),
+  parentAadhar: text("parent_aadhar"),
+  universityId: text("university_id"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -47,6 +57,7 @@ export const galleryImages = pgTable("gallery_images", {
   originalName: text("original_name").notNull(),
   url: text("url").notNull(),
   alt: text("alt").notNull(),
+  category: text("category").default("general"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 

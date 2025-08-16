@@ -9,7 +9,8 @@ import {
   Shield, 
   Droplets, 
   Gamepad2, 
-  Trees 
+  Trees,
+  Snowflake
 } from "lucide-react";
 
 export default function ServicesSection() {
@@ -68,6 +69,11 @@ export default function ServicesSection() {
       icon: Trees,
       title: "Garden",
       subtitle: "Area"
+    },
+    {
+      icon: Snowflake,
+      title: "AC",
+      subtitle: "Rooms"
     }
   ];
 
