@@ -1,19 +1,23 @@
+import gymImg from '../Assets/gym2-16-9.jpg.jpeg';
+import roomImg from '../Assets/24-3.jpg';
+import foodImg from '../Assets/mess2.jpeg';
+
 export default function KeyHighlights() {
   const highlights = [
     {
-      image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      image: roomImg,
       title: "Live Luxuriously",
       description: "Comfortable and affordable rooms available 24/7.",
       alt: "Luxurious hostel room"
     },
     {
-      image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      title: "Meet New People",
-      description: "Mingle with tourists, locals and fellow students.",
-      alt: "Students meeting and socializing"
+      image: gymImg,
+      title: "Train Smart",
+      description: "Where goals stop dreaming and start lifting.",
+      alt: "Show up. Push limits. Repeat."
     },
     {
-      image: "https://images.unsplash.com/photo-1567521464027-f127ff144326?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      image: foodImg,
       title: "Eat Voraciously",
       description: "Food comes first, then comes everything else.",
       alt: "Hostel dining area with fresh meals"

@@ -13,6 +13,8 @@ import {
   type InsertVideo
 } from "@shared/schema";
 import { randomUUID } from "crypto";
+import room1 from "../client/src/Assets/22-1.jpg";
+import room2 from "../client/src/Assets/24-3.jpg";
 
 export interface IStorage {
   // Queries
@@ -69,28 +71,28 @@ export class MemStorage implements IStorage {
       {
         id: randomUUID(),
         name: "Gourav Jangid",
-        course: "B.Tech (Computer Science)",
+        course: "B.Tech (CS)",
         content: "I've been living in Elegance Hostel for several months now and it's been a wonderful experience. The staff is incredibly friendly and accommodating, and they always go out of their way to make sure that I'm comfortable and have everything I need.",
         rating: "5",
-        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150",
+        avatar: "https://elegancehostel.com/assets/student-images/face-1.png",
         createdAt: new Date(),
       },
       {
         id: randomUUID(),
         name: "Radhey Sharma",
-        course: "B.Tech (Information Technology)",
+        course: "B.Tech (IT)",
         content: "I stayed at the Elegance hostel for three years, The rooms were clean and cozy, and the amenities were top-notch. I particularly enjoyed the common area, which was always bustling with activity and a great place to hang out with other students.",
         rating: "5",
-        avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150",
+        avatar: "https://elegancehostel.com/assets/student-images/face-3.png",
         createdAt: new Date(),
       },
       {
         id: randomUUID(),
         name: "Nirbhay Kumar",
-        course: "B.Tech (Information Technology)",
+        course: "B.Tech (IT)",
         content: "This hostel was the perfect place to stay during my college years. The staff was always friendly and helpful, and the facilities were amazing. The hostel had a great community of students, and I was able to make many new friends during my stay.",
         rating: "5",
-        avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150",
+        avatar: "https://elegancehostel.com/assets/student-images/face-2.png",
         createdAt: new Date(),
       },
     ];

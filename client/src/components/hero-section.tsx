@@ -1,11 +1,26 @@
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Play, Pause } from "lucide-react";
 
 interface HeroSectionProps {
   onBookingClick: () => void;
 }
 
 export default function HeroSection({ onBookingClick }: HeroSectionProps) {
+  const [isPlaying, setIsPlaying] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const toggleVideo = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
   const scrollToServices = () => {
     const element = document.getElementById("services");
     if (element) {
@@ -14,16 +29,35 @@ export default function HeroSection({ onBookingClick }: HeroSectionProps) {
   };
 
   return (
-    <section id="home" className="relative h-screen flex items-center justify-center" data-testid="hero-section">
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat" 
-        style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080')"
-        }}
-      />
+    <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden" data-testid="hero-section">
+      {/* Background Video */}
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+      >
+        <source 
+          src="https://www.w3schools.com/html/mov_bbb.mp4" 
+          type="video/mp4" 
+        />
+        Your browser does not support the video tag.
+      </video>
+      
+      {/* Overlay */}
       <div className="absolute inset-0 bg-black bg-opacity-50" />
       
+      {/* Video Control Button */}
+      <button
+        onClick={toggleVideo}
+        className="absolute bottom-24 right-8 z-20 bg-white/20 hover:bg-white/40 text-white p-3 rounded-full backdrop-blur-sm transition-all"
+        aria-label={isPlaying ? "Pause Video" : "Play Video"}
+      >
+        {isPlaying ? <Pause size={24} /> : <Play size={24} />}
+      </button>
+
       <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
         <h1 className="text-5xl md:text-7xl font-bold mb-6" data-testid="hero-title">
           Live Luxuriously

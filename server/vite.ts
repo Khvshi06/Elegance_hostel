@@ -67,8 +67,13 @@ export async function setupVite(app: Express, server: Server) {
   });
 }
 
+import { fileURLToPath } from "url";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 export function serveStatic(app: Express) {
-  const distPath = path.resolve(import.meta.dirname, "public");
+  // Use the manually defined __dirname
+  const distPath = path.resolve(__dirname, "public");
+  // ... rest of the code
 
   if (!fs.existsSync(distPath)) {
     throw new Error(

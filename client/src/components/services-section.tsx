@@ -76,6 +76,8 @@ export default function ServicesSection() {
       subtitle: "Rooms"
     }
   ];
+ 
+
 
   return (
     <section id="services" className="py-20 bg-white" data-testid="services-section">
@@ -99,7 +101,7 @@ export default function ServicesSection() {
                 data-testid={`service-${index}`}
               >
                 <div className="w-12 h-12 bg-elegance-navy bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-opacity-20 transition-colors">
-                  <IconComponent className="text-elegance-navy" size={20} />
+                  <IconComponent className="text-white" size={21} />
                 </div>
                 <h3 className="font-semibold text-elegance-navy text-sm leading-tight" data-testid={`service-title-${index}`}>
                   {service.title}

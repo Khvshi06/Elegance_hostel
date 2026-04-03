@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegance Hostel - Modern Student Living Near Manipal University Jaipur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E40AF',
+                        secondary: '#64748B',
+                        accent: '#F59E0B',
+                        elegant: {
+                            50: '#F8FAFC',
+                            100: '#F1F5F9',
+                            900: '#1F2937'
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="bg-elegant-50 text-elegant-900">
+    
+    <!-- Navigation -->
+    <!-- @COMPONENT: Navigation [responsive navbar with mobile menu] -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-primary">Elegance Hostel</h1>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-gray-900 hover:text-primary transition-colors px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="#about" class="text-secondary hover:text-primary transition-colors px-3 py-2 text-sm font-medium">About</a>
+                        <a href="#services" class="text-secondary hover:text-primary transition-colors px-3 py-2 text-sm font-medium">Services</a>
+                        <a href="#gallery" class="text-secondary hover:text-primary transition-colors px-3 py-2 text-sm font-medium">Gallery</a>
+                        <a href="#testimonials" class="text-secondary hover:text-primary transition-colors px-3 py-2 text-sm font-medium">Testimonials</a>
+                        <a href="#contact" class="text-secondary hover:text-primary transition-colors px-3 py-2 text-sm font-medium">Contact</a>
+                        <button onclick="openModal('bookingModal')" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-500 hover:text-gray-900 focus:outline-none">
+                        <span class="material-icons">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary">Home</a>
+                <a href="#about" class="block px-3 py-2 text-base font-medium text-secondary hover:text-primary">About</a>
+                <a href="#services" class="block px-3 py-2 text-base font-medium text-secondary hover:text-primary">Services</a>
+                <a href="#gallery" class="block px-3 py-2 text-base font-medium text-secondary hover:text-primary">Gallery</a>
+                <a href="#testimonials" class="block px-3 py-2 text-base font-medium text-secondary hover:text-primary">Testimonials</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium text-secondary hover:text-primary">Contact</a>
+                <button onclick="openModal('bookingModal')" class="w-full text-left bg-primary text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium mt-2">Book Now</button>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- Hero Section -->
+    <!-- @COMPONENT: HeroSection [main banner with call-to-action] -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 to-blue-700 text-white">
+        <!-- Modern hostel exterior with contemporary architecture -->
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30" style="background-image: url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080');">
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Live <span class="text-accent">Luxuriously</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto font-light">
+                Comfortable and affordable rooms available 24/7 near Manipal University Jaipur
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+                <button onclick="openModal('bookingModal')" class="bg-accent hover:bg-yellow-500 text-gray-900 font-semibold px-8 py-4 rounded-xl transition-all transform hover:scale-105 shadow-lg">
+                    Book Your Room
+                </button>
+                <button onclick="openModal('queryModal')" class="border-2 border-white text-white hover:bg-white hover:text-gray-900 font-semibold px-8 py-4 rounded-xl transition-all">
+                    Ask a Question
+                </button>
+            </div>
+
+            <!-- Key Features -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="flex flex-col items-center">
+                    <span class="material-icons text-4xl mb-3 text-accent">hotel</span>
+                    <h3 class="text-lg font-semibold mb-2">Live Luxuriously</h3>
+                    <p class="text-sm opacity-90">Comfortable and affordable rooms available 24/7</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="material-icons text-4xl mb-3 text-accent">people</span>
+                    <h3 class="text-lg font-semibold mb-2">Meet New People</h3>
+                    <p class="text-sm opacity-90">Mingle with tourists, locals and fellow students</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="material-icons text-4xl mb-3 text-accent">restaurant</span>
+                    <h3 class="text-lg font-semibold mb-2">Eat Voraciously</h3>
+                    <p class="text-sm opacity-90">Food comes first, then comes everything else</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- About Section -->
+    <!-- @COMPONENT: AboutSection [hostel information and highlights] -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-elegant-900 mb-4">About Elegance Hostel</h2>
+                <p class="text-xl text-secondary max-w-3xl mx-auto">
+                    Your home away from home near Manipal University Jaipur, where comfort meets affordability
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <!-- Students relaxing in modern hostel common area -->
+                    <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Modern hostel common area" class="rounded-2xl shadow-xl w-full h-auto" />
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Why Choose Elegance Hostel?</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <span class="material-icons text-primary mt-1">check_circle</span>
+                            <p class="text-secondary">State-of-the-art student rooms elegantly styled and furnished</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="material-icons text-primary mt-1">check_circle</span>
+                            <p class="text-secondary">24/7 security with CCTV surveillance for your safety</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="material-icons text-primary mt-1">check_circle</span>
+                            <p class="text-secondary">High-speed WiFi and modern amenities throughout</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="material-icons text-primary mt-1">check_circle</span>
+                            <p class="text-secondary">Convenient location near Manipal University Jaipur</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="material-icons text-primary mt-1">check_circle</span>
+                            <p class="text-secondary">Community-focused environment for student networking</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-6 bg-elegant-100 rounded-xl">
+                        <p class="text-sm text-secondary mb-2">📍 <strong>Address</strong></p>
+                        <p class="text-elegant-900">Near Dehmi Panchayat, Manipal University Jaipur Link road, Dehmikala, Jaipur, Rajasthan 303007</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AboutSection -->
+
+    <!-- Services Section -->
+    <!-- @COMPONENT: ServicesSection [9 services with icons and descriptions] -->
+    <section id="services" class="py-20 bg-elegant-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-elegant-900 mb-4">Our Services</h2>
+                <p class="text-xl text-secondary max-w-3xl mx-auto">
+                    Everything you need for comfortable student living under one roof
+                </p>
+            </div>
+
+            <!-- @MAP: services.map(service => ( -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow group">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-icons text-primary text-3xl">hotel</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Rooms</h3>
+                    <p class="text-secondary">The state-of-the-art student rooms are elegantly styled and furnished with a large worktable, wardrobe, and modern attached bathrooms.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow group">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-icons text-primary text-3xl">local_laundry_service</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Laundry</h3>
+                    <p class="text-secondary">Laundry and ironing services are available to keep your clothes fresh and ready.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow group">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-icons text-primary text-3xl">fitness_center</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Fitness Center</h3>
+                    <p class="text-secondary">Be healthy with our modern Fitness Center (GYM) equipped with latest equipment.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow group">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-icons text-primary text-3xl">ac_unit</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Air Conditioner</h3>
+                    <p class="text-secondary">All the rooms are equipped with Air-conditioner, Geyser & Wardrobe for maximum comfort.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow group">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-icons text-primary text-3xl">wifi</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Wi-Fi</h3>
+                    <p class="text-secondary">Enjoy high speed and high bandwidth free internet services throughout the hostel.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow group">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-icons text-primary text-3xl">security</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">CCTV Security</h3>
+                    <p class="text-secondary">24/7 Security and CCTV Surveillance ensuring your safety and peace of mind.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow group">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-icons text-primary text-3xl">directions_car</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Transportation</h3>
+                    <p class="text-secondary">Managed pickup and drop services, ensuring your convenience and safety.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow group">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-icons text-primary text-3xl">sports_tennis</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Indoor Games</h3>
+                    <p class="text-secondary">Table Tennis, Chess, Carrom and other recreational activities for entertainment.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow group">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-icons text-primary text-3xl">restaurant</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Dining</h3>
+                    <p class="text-secondary">We also offer mess services with Multi-cuisine options to satisfy your taste buds.</p>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ServicesSection -->
+
+    <!-- Gallery Section -->
+    <!-- @COMPONENT: GallerySection [photo gallery with lightbox functionality] -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-elegant-900 mb-4">Photo Gallery</h2>
+                <p class="text-xl text-secondary max-w-3xl mx-auto">
+                    Take a virtual tour of our modern facilities and student-friendly spaces
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Modern hostel room with single bed and study desk -->
+                <div class="group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600')">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Modern hostel room" class="w-full h-64 object-cover rounded-xl shadow-lg group-hover:scale-105 transition-transform" />
+                </div>
+                
+                <!-- Students studying together in common area -->
+                <div class="group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600')">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Students studying together" class="w-full h-64 object-cover rounded-xl shadow-lg group-hover:scale-105 transition-transform" />
+                </div>
+                
+                <!-- Modern gym with exercise equipment -->
+                <div class="group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600')">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Modern fitness center" class="w-full h-64 object-cover rounded-xl shadow-lg group-hover:scale-105 transition-transform" />
+                </div>
+                
+                <!-- Comfortable hostel lounge area -->
+                <div class="group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1586473219010-2ffc57b0d282?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600')">
+                    <img src="https://images.unsplash.com/photo-1586473219010-2ffc57b0d282?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Hostel common area lounge" class="w-full h-64 object-cover rounded-xl shadow-lg group-hover:scale-105 transition-transform" />
+                </div>
+                
+                <!-- Modern dining hall with tables and chairs -->
+                <div class="group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1567521464027-f16990a99f31?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600')">
+                    <img src="https://pixabay.com/get/g041318524a56bab2b2d572aaf22e767a83fc6d8160b948adf6923b8844a18343d7713809d8349382bad70f2e30a140aa3f9bd525b8769e9a158da4d89dc0b2bb_1280.jpg" alt="Modern dining hall" class="w-full h-64 object-cover rounded-xl shadow-lg group-hover:scale-105 transition-transform" />
+                </div>
+                
+                <!-- Students collaborating in study space -->
+                <div class="group cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600')">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Students collaborating" class="w-full h-64 object-cover rounded-xl shadow-lg group-hover:scale-105 transition-transform" />
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: GallerySection -->
+
+    <!-- Testimonials Section -->
+    <!-- @COMPONENT: TestimonialsSection [student reviews with photos] -->
+    <section id="testimonials" class="py-20 bg-elegant-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-elegant-900 mb-4">What Our Students Say</h2>
+                <p class="text-xl text-secondary max-w-3xl mx-auto">
+                    Hear from our residents about their experience at Elegance Hostel
+                </p>
+            </div>
+
+            <!-- @MAP: testimonials.map(testimonial => ( -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="https://elegancehostel.com/assets/student-images/face-1.png" alt="Gourav Jangid" class="w-16 h-16 rounded-full object-cover mr-4" />
+                        <div>
+                            <h4 class="font-semibold text-elegant-900" data-bind="testimonial.name">Gourav Jangid</h4>
+                            <p class="text-sm text-secondary" data-bind="testimonial.course">B.Tech (Computer Science)</p>
+                        </div>
+                    </div>
+                    <p class="text-secondary leading-relaxed" data-bind="testimonial.review">
+                        "I've been living in Elegance Hostel for several months now and it's been a wonderful experience. The staff is incredibly friendly and accommodating, and they always go out of their way to make sure that I'm comfortable and have everything I need."
+                    </p>
+                    <div class="flex text-accent mt-4">
+                        <span class="material-icons">star</span>
+                        <span class="material-icons">star</span>
+                        <span class="material-icons">star</span>
+                        <span class="material-icons">star</span>
+                        <span class="material-icons">star</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="https://elegancehostel.com/assets/student-images/face-3.png" alt="Radhey Sharma" class="w-16 h-16 rounded-full object-cover mr-4" />
+                        <div>
+                            <h4 class="font-semibold text-elegant-900" data-bind="testimonial.name">Radhey Sharma</h4>
+                            <p class="text-sm text-secondary" data-bind="testimonial.course">B.Tech (Information Technology)</p>
+                        </div>
+                    </div>
+                    <p class="text-secondary leading-relaxed" data-bind="testimonial.review">
+                        "I stayed at the Elegance hostel for three years, The rooms were clean and cozy, and the amenities were top-notch. I particularly enjoyed the common area, which was always bustling with activity and a great place to hang out with other students."
+                    </p>
+                    <div class="flex text-accent mt-4">
+                        <span class="material-icons">star</span>
+                        <span class="material-icons">star</span>
+                        <span class="material-icons">star</span>
+                        <span class="material-icons">star</span>
+                        <span class="material-icons">star</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="https://elegancehostel.com/assets/student-images/face-2.png" alt="Nirbhay Kumar" class="w-16 h-16 rounded-full object-cover mr-4" />
+                        <div>
+                            <h4 class="font-semibold text-elegant-900" data-bind="testimonial.name">Nirbhay Kumar</h4>
+                            <p class="text-sm text-secondary" data-bind="testimonial.course">B.Tech (Information Technology)</p>
+                        </div>
+                    </div>
+                    <p class="text-secondary leading-relaxed" data-bind="testimonial.review">
+                        "This hostel was the perfect place to stay during my college years. The staff was always friendly and helpful, and the facilities were amazing. The hostel had a great community of students, and I was able to make many new friends during my stay."
+                    </p>
+                    <div class="flex text-accent mt-4">
+                        <span class="material-icons">star</span>
+                        <span class="material-icons">star</span>
+                        <span class="material-icons">star</span>
+                        <span class="material-icons">star</span>
+                        <span class="material-icons">star</span>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </section>
+    <!-- @END_COMPONENT: TestimonialsSection -->
+
+    <!-- Contact Section -->
+    <!-- @COMPONENT: ContactSection [contact information and location] -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-elegant-900 mb-4">Contact Us</h2>
+                <p class="text-xl text-secondary max-w-3xl mx-auto">
+                    Get in touch with us for any queries or information about our services
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <span class="material-icons text-primary">location_on</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-2">Address</h3>
+                                <p class="text-secondary">Near Dehmi Panchayat, Manipal University Jaipur Link road, Dehmikala, Jaipur, Rajasthan 303007</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <span class="material-icons text-primary">phone</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-2">Phone Numbers</h3>
+                                <p class="text-secondary mb-1">+91 9829033501</p>
+                                <p class="text-secondary">+91 8905969068</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <span class="material-icons text-primary">schedule</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-2">Availability</h3>
+                                <p class="text-secondary">24/7 Support Available</p>
+                                <p class="text-secondary text-sm">We're here to help anytime you need us</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex space-x-4">
+                        <button onclick="openModal('queryModal')" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                            Send Query
+                        </button>
+                        <button onclick="openModal('bookingModal')" class="border border-primary text-primary px-6 py-3 rounded-lg hover:bg-primary hover:text-white transition-colors font-medium">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-elegant-100 p-8 rounded-2xl">
+                    <h3 class="text-xl font-semibold mb-6">Quick Contact Form</h3>
+                    <form class="space-y-4" data-event="submit:handleQuickContact">
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Your full name" data-mock="true" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Phone</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Your phone number" data-mock="true" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none" placeholder="Your message or question" data-mock="true"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-implementation="Should validate form before submission">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ContactSection -->
+
+    <!-- Footer -->
+    <!-- @COMPONENT: Footer [copyright and links] -->
+    <footer class="bg-elegant-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">Elegance Hostel</h3>
+                    <p class="text-gray-300 mb-4">
+                        Your home away from home near Manipal University Jaipur, where comfort meets affordability in a modern, student-friendly environment.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <span class="material-icons text-sm">facebook</span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <span class="material-icons text-sm">share</span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <span class="material-icons text-sm">camera_alt</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#gallery" class="hover:text-white transition-colors">Gallery</a></li>
+                        <li><a href="#testimonials" class="hover:text-white transition-colors">Testimonials</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center">
+                            <span class="material-icons text-sm mr-2">phone</span>
+                            +91 9829033501
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-icons text-sm mr-2">phone</span>
+                            +91 8905969068
+                        </li>
+                        <li class="flex items-start">
+                            <span class="material-icons text-sm mr-2 mt-0.5">location_on</span>
+                            <span class="text-sm">Near Dehmi Panchayat, Manipal University Jaipur Link road, Dehmikala, Jaipur, Rajasthan 303007</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 Elegance Hostel. All rights reserved. Created with ❤️ by <a href="#" class="text-primary hover:text-blue-400">StackGuru</a></p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <!-- Modal Overlays -->
+    <!-- @COMPONENT: BookingModal [room booking form] -->
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 px-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-90vh overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold">Book Your Room</h3>
+                    <button onclick="closeModal('bookingModal')" class="text-gray-400 hover:text-gray-600">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+            </div>
+            
+            <form class="p-6 space-y-4" data-event="submit:handleBooking">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-elegant-900 mb-2">First Name</label>
+                        <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="John" data-mock="true" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-elegant-900 mb-2">Last Name</label>
+                        <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Doe" data-mock="true" />
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-elegant-900 mb-2">Email</label>
+                    <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="john@example.com" data-mock="true" />
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-elegant-900 mb-2">Phone Number</label>
+                    <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="+91 9876543210" data-mock="true" />
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-elegant-900 mb-2">Check-in Date</label>
+                        <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-elegant-900 mb-2">Duration (months)</label>
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                            <option value="">Select duration</option>
+                            <option value="1">1 month</option>
+                            <option value="3">3 months</option>
+                            <option value="6">6 months</option>
+                            <option value="12">1 year</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-elegant-900 mb-2">Room Preference</label>
+                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                        <option value="">Select room type</option>
+                        <option value="single">Single Room</option>
+                        <option value="double">Double Sharing</option>
+                        <option value="triple">Triple Sharing</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-elegant-900 mb-2">University/College</label>
+                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Manipal University Jaipur" data-mock="true" />
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-elegant-900 mb-2">Special Requests</label>
+                    <textarea rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none" placeholder="Any special requirements or requests..." data-mock="true"></textarea>
+                </div>
+                
+                <div class="flex gap-3 pt-4">
+                    <button type="button" onclick="closeModal('bookingModal')" class="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 bg-primary text-white px-4 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-implementation="Should validate form and submit booking">
+                        Submit Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: BookingModal -->
+
+    <!-- @COMPONENT: QueryModal [general inquiry form] -->
+    <div id="queryModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 px-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold">Ask a Question</h3>
+                    <button onclick="closeModal('queryModal')" class="text-gray-400 hover:text-gray-600">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+            </div>
+            
+            <form class="p-6 space-y-4" data-event="submit:handleQuery">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-elegant-900 mb-2">Name</label>
+                        <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Your name" data-mock="true" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-elegant-900 mb-2">Email</label>
+                        <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="your@email.com" data-mock="true" />
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-elegant-900 mb-2">Phone (Optional)</label>
+                    <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="+91 9876543210" data-mock="true" />
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-elegant-900 mb-2">Subject</label>
+                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                        <option value="">Select query type</option>
+                        <option value="general">General Inquiry</option>
+                        <option value="rooms">Room Information</option>
+                        <option value="pricing">Pricing & Payment</option>
+                        <option value="facilities">Facilities & Amenities</option>
+                        <option value="location">Location & Transportation</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-elegant-900 mb-2">Message</label>
+                    <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none" placeholder="Please describe your question or inquiry in detail..." data-mock="true"></textarea>
+                </div>
+                
+                <div class="flex gap-3 pt-4">
+                    <button type="button" onclick="closeModal('queryModal')" class="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 bg-primary text-white px-4 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-implementation="Should validate form and submit query">
+                        Send Query
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: QueryModal -->
+
+    <!-- @COMPONENT: RegistrationModal [new student registration form] -->
+    <div id="registrationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 px-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-90vh overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold">Student Registration</h3>
+                    <button onclick="closeModal('registrationModal')" class="text-gray-400 hover:text-gray-600">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+            </div>
+            
+            <form class="p-6 space-y-6" data-event="submit:handleRegistration">
+                <!-- Personal Information -->
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Personal Information</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">First Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="John" data-mock="true" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Last Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Doe" data-mock="true" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Date of Birth</label>
+                            <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Gender</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                <option value="">Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="john@example.com" data-mock="true" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Phone Number</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="+91 9876543210" data-mock="true" />
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Academic Information -->
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Academic Information</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">University/College</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Manipal University Jaipur" data-mock="true" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Course</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="B.Tech Computer Science" data-mock="true" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Year of Study</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                <option value="">Select year</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Student ID</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Student ID number" data-mock="true" />
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Parent/Guardian Information -->
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Parent/Guardian Information</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Parent/Guardian Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Parent's full name" data-mock="true" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Parent Contact Number</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="+91 9876543210" data-mock="true" />
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-elegant-900 mb-2">Home Address</label>
+                        <textarea rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none" placeholder="Complete home address" data-mock="true"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Room Preferences -->
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Room Preferences</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Preferred Check-in Date</label>
+                            <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-elegant-900 mb-2">Room Type</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                <option value="">Select room type</option>
+                                <option value="single">Single Room</option>
+                                <option value="double">Double Sharing</option>
+                                <option value="triple">Triple Sharing</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-elegant-900 mb-2">Special Requirements</label>
+                        <textarea rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none" placeholder="Any dietary restrictions, medical conditions, or special requirements..." data-mock="true"></textarea>
+                    </div>
+                </div>
+                
+                <div class="flex gap-3 pt-4">
+                    <button type="button" onclick="closeModal('registrationModal')" class="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 bg-primary text-white px-4 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-implementation="Should validate all fields and submit registration">
+                        Complete Registration
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: RegistrationModal -->
+
+    <!-- @COMPONENT: LightboxModal [image viewing overlay] -->
+    <div id="lightboxModal" class="fixed inset-0 bg-black bg-opacity-90 hidden items-center justify-center z-50" onclick="closeLightbox()">
+        <div class="relative max-w-4xl max-h-full p-4">
+            <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white hover:text-gray-300 text-3xl">
+                <span class="material-icons">close</span>
+            </button>
+            <img id="lightboxImage" src="" alt="Gallery image" class="max-w-full max-h-full object-contain rounded-lg" />
+        </div>
+    </div>
+    <!-- @END_COMPONENT: LightboxModal -->
+
+    <!-- CTA Button -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <button onclick="openModal('registrationModal')" class="bg-accent hover:bg-yellow-500 text-gray-900 font-semibold px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:scale-105">
+            <span class="material-icons text-sm mr-2">person_add</span>
+            Register Now
+        </button>
+    </div>
+
+    <script>
+        // TODO: Implement business logic, API calls, or state management
+        
+        (function() {
+            // Modal functions
+            window.openModal = function(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                }
+            };
+
+            window.closeModal = function(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    document.body.style.overflow = 'auto';
+                }
+            };
+
+            // Mobile menu toggle
+            window.toggleMobileMenu = function() {
+                const mobileMenu = document.getElementById('mobileMenu');
+                if (mobileMenu) {
+                    mobileMenu.classList.toggle('hidden');
+                }
+            };
+
+            // Lightbox functions
+            window.openLightbox = function(imageSrc) {
+                const lightboxModal = document.getElementById('lightboxModal');
+                const lightboxImage = document.getElementById('lightboxImage');
+                if (lightboxModal && lightboxImage) {
+                    lightboxImage.src = imageSrc;
+                    lightboxModal.classList.remove('hidden');
+                    lightboxModal.classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                }
+            };
+
+            window.closeLightbox = function() {
+                const lightboxModal = document.getElementById('lightboxModal');
+                if (lightboxModal) {
+                    lightboxModal.classList.add('hidden');
+                    lightboxModal.classList.remove('flex');
+                    document.body.style.overflow = 'auto';
+                }
+            };
+
+            // Smooth scrolling for navigation links
+            document.addEventListener('DOMContentLoaded', function() {
+                const navLinks = document.querySelectorAll('a[href^="#"]');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            const offsetTop = targetElement.offsetTop - 80; // Account for fixed navbar
+                            window.scrollTo({
+                                top: offsetTop,
+                                behavior: 'smooth'
+                            });
+                            // Close mobile menu if open
+                            const mobileMenu = document.getElementById('mobileMenu');
+                            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                                mobileMenu.classList.add('hidden');
+                            }
+                        }
+                    });
+                });
+
+                // Close lightbox on escape key
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') {
+                        closeLightbox();
+                        closeModal('bookingModal');
+                        closeModal('queryModal');
+                        closeModal('registrationModal');
+                    }
+                });
+
+                // Close mobile menu when clicking outside
+                document.addEventListener('click', function(e) {
+                    const mobileMenu = document.getElementById('mobileMenu');
+                    const menuButton = e.target.closest('button[onclick="toggleMobileMenu()"]');
+                    if (mobileMenu && !mobileMenu.contains(e.target) && !menuButton) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

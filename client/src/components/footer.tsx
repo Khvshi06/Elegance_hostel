@@ -80,8 +80,7 @@ export default function Footer() {
           <div data-testid="footer-contact">
             <h4 className="font-semibold mb-4">Contact Info</h4>
             <div className="space-y-2 text-gray-300">
-              <p data-testid="footer-phone-1">📞 +91 9829033501</p>
-              <p data-testid="footer-phone-2">📞 +91 8905969068</p>
+                            <p data-testid="footer-phone-2">📞 +91 8905969068</p>
               <p data-testid="footer-address">
                 📍 Near Dehmi Panchayat, Manipal University Jaipur Link road
               </p>

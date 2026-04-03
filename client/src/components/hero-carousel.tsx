@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import hostelimg from '../Assets/22-1.jpg';
+import modern from '../Assets/24-3.jpg';
+import prime from '../Assets/24.jpg';
+import gym1 from '../Assets/gym-16-9.jpg.jpeg'
 
 interface HeroCarouselProps {
   onBookingClick: () => void;
@@ -11,22 +15,22 @@ export default function HeroCarousel({ onBookingClick }: HeroCarouselProps) {
 
   const slides = [
     {
-      image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080",
+      image : hostelimg,
       title: "Live Luxuriously",
       subtitle: "Comfortable and affordable rooms available 24/7"
     },
     {
-      image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080",
+      image : modern,
       title: "Modern Facilities",
       subtitle: "Fully equipped hostel with all modern amenities"
     },
     {
-      image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080",
+      image : prime,
       title: "Prime Location",
       subtitle: "Located near Manipal University Jaipur for easy access"
     },
     {
-      image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080",
+      image: gym1,
       title: "Student Community",
       subtitle: "Join a vibrant community of students from around the world"
     }

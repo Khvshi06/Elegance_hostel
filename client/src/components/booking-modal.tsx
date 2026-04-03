@@ -1,4 +1,15 @@
-import { useMutation } from "@tanstack/react-query";
+<Button
+  onClick={() => window.open("https://docs.google.com/forms/d/e/1FAIpQLSf2lE0E39qsAqr2jye-BCCMVvRTPFrMNlEQ6KwvcqGG57YoWw/viewform", "_blank")}
+>
+  Book Now
+</Button>
+
+
+
+
+
+
+/*import { useMutation } from "@tanstack/react-query";
 import { CalendarCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -219,3 +230,4 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
     </Dialog>
   );
 }
+*/
